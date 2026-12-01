@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视觉引导分拣仿真</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+          <path d="M11 33.5 23.5 16.5 37 27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="11" cy="33.5" r="2.6" fill="currentColor"></circle>
+          <circle cx="23.5" cy="16.5" r="2.3" fill="#e2a04a"></circle>
+          <circle cx="37" cy="27" r="2.3" fill="currentColor"></circle>
+        </svg>
+        <div>
+          <p class="kicker">Embodied intelligence · Workcell 03</p>
+          <h1>视觉引导分拣仿真</h1>
+        </div>
+      </div>
+      <div class="chips" aria-label="运行摘要">
+        <div class="chip"><span>场景</span><strong id="chipSeed">教学场景</strong></div>
+        <div class="chip"><span>检出</span><strong id="chipCount">—</strong></div>
+        <div class="chip"><span>坐标漂移</span><strong id="chipDrift">0.0 mm</strong></div>
+        <div class="chip chip-status"><span>状态</span><strong id="chipStatus">准备</strong></div>
+      </div>
+      <ol class="rail" id="rail">
+        <li data-stage="capture">采集</li>
+        <li data-stage="segment">分割</li>
+        <li data-stage="centroid">质心</li>
+        <li data-stage="homography">单应</li>
+        <li data-stage="assign">分配</li>
+        <li data-stage="ik">逆解</li>
+        <li data-stage="run">执行</li>
+      </ol>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="相机视场">
+        <div class="panel-hd">
+          <h2><span class="idx">01</span>相机视场</h2>
+          <p class="sub">960 × 640 · 合成桌面</p>
+        </div>
+        <div class="panel-body">
+          <div class="viewport" id="viewport">
+            <canvas id="cameraBase" width="960" height="640"></canvas>
+            <canvas id="cameraOverlay"></canvas>
+          </div>
+          <p class="pixel" id="pixelReadout">把光标移到图像上，查看 HSV 与类别。</p>
+          <div class="masks" id="masks">
+            <button type="button" class="mask" data-mask="red">
+              <canvas id="maskRed" width="270" height="170"></canvas>
+              <span>红色 <b id="maskRedN">0</b></span>
+            </button>
+            <button type="button" class="mask" data-mask="green">
+              <canvas id="maskGreen" width="270" height="170"></canvas>
+              <span>绿色 <b id="maskGreenN">0</b></span>
+            </button>
+            <button type="button" class="mask" data-mask="blue">
+              <canvas id="maskBlue" width="270" height="170"></canvas>
+              <span>蓝色 <b id="maskBlueN">0</b></span>
+            </button>
+            <button type="button" class="mask" data-mask="yellow">
+              <canvas id="maskYellow" width="270" height="170"></canvas>
+              <span>黄色 <b id="maskYellowN">0</b></span>
+            </button>
+          </div>
+          <div class="toggles">
+            <label class="check"><input id="togBox" type="checkbox" checked>检测框</label>
+            <label class="check"><input id="togCenter" type="checkbox" checked>质心</label>
+            <label class="check"><input id="togBins" type="checkbox" checked>收纳区投影</label>
+            <label class="check"><input id="togTrail" type="checkbox" checked>末端轨迹</label>
+          </div>
+          <p class="hint">拖动图像四角，改变平面单应。角点仍对应桌面 600 × 380 mm。</p>
+          <button type="button" class="text-btn" id="resetCorners">复位标定角点</button>
+        </div>
+      </section>
+
+      <section class="panel cell-panel" aria-label="工作单元">
+        <div class="panel-hd">
+          <h2><span class="idx">02</span>工作单元</h2>
+          <p class="sub" id="cellSub">正在准备场景</p>
+        </div>
+        <p class="copy" id="phaseCopy">桌面坐标 Y 向下，与相机图像一致。基座在标定原点。</p>
+        <div class="stage">
+          <canvas id="world"></canvas>
+        </div>
+        <p class="metrics" id="cellMetrics">θ1 — °　θ2 — °</p>
+      </section>
+
+      <aside class="panel telemetry" aria-label="遥测与参数">
+        <div class="panel-hd">
+          <h2><span class="idx">03</span>遥测</h2>
+          <p class="sub">与规划模块同一顺序</p>
+        </div>
+        <div class="panel-body">
+          <div class="seed-row">
+            <label class="seed-label">种子
+              <input id="seedInput" type="number" min="0" max="999999" value="13">
+            </label>
+            <button type="button" id="applySeed">生成</button>
+            <button type="button" id="randomSeed">随机</button>
+            <button type="button" class="solid" id="teachSeed">教学场景</button>
+          </div>
+
+          <h3>类别</h3>
+          <div class="meters" id="meters">
+            <div class="meter red" id="meter-red"><i></i><span>红</span><span class="track"><span class="fill"></span></span><b class="num">0</b></div>
+            <div class="meter green" id="meter-green"><i></i><span>绿</span><span class="track"><span class="fill"></span></span><b class="num">0</b></div>
+            <div class="meter blue" id="meter-blue"><i></i><span>蓝</span><span class="track"><span class="fill"></span></span><b class="num">0</b></div>
+            <div class="meter yellow" id="meter-yellow"><i></i><span>黄</span><span class="track"><span class="fill"></span></span><b class="num">0</b></div>
+          </div>
+
+          <h3>实验参数</h3>
+          <label class="slider"><span>最小面积 <b id="minAreaVal">450</b> px</span><input id="minArea" type="range" min="200" max="5000" step="50" value="450"></label>
+          <label class="slider"><span>饱和度下限偏移 <b id="sDeltaVal">0</b></span><input id="sDelta" type="range" min="-60" max="150" step="5" value="0"></label>
+          <label class="slider"><span>明度下限偏移 <b id="vDeltaVal">0</b></span><input id="vDelta" type="range" min="-40" max="140" step="5" value="0"></label>
+          <label class="slider"><span>连杆 L1 <b id="link1Val">400</b> mm</span><input id="link1" type="range" min="180" max="520" step="5" value="400"></label>
+          <label class="slider"><span>连杆 L2 <b id="link2Val">360</b> mm</span><input id="link2" type="range" min="180" max="520" step="5" value="360"></label>
+          <label class="slider"><span>+Y 偏置 <b id="approachVal">45</b> mm</span><input id="approach" type="range" min="15" max="90" step="5" value="45"></label>
+          <div class="seg" role="group" aria-label="肘部构型">
+            <button type="button" id="elbowDown" class="on">肘下</button>
+            <button type="button" id="elbowUp">肘上</button>
+          </div>
+
+          <h3>分拣队列</h3>
+          <ol class="queue" id="queue"></ol>
+
+          <h3>逆解</h3>
+          <pre id="jointReadout" class="readout">等待检测</pre>
+          <p class="note" id="modelNote">接近、抬升、撤离都是桌面内的 +Y 偏置，不是竖直高度。没有碰撞和夹爪接触。</p>
+
+          <h3>单应矩阵 H</h3>
+          <pre id="matrixPre" class="readout">—</pre>
+          <p class="note" id="ikNote">运动学回环 —</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="dock">
+      <div class="transport">
+        <button type="button" class="solid" id="playBtn">暂停</button>
+        <button type="button" id="stepBtn">单步</button>
+        <button type="button" id="resetBtn">重来</button>
+        <label class="speed">速度
+          <input id="speed" type="range" min="0.4" max="3" step="0.05" value="1.25">
+          <b id="speedVal">1.25×</b>
+        </label>
+      </div>
+      <ol class="phase-track" id="phaseTrack">
+        <li class="phase-node" data-phase="approach"><i></i><span>接近</span></li>
+        <li class="phase-node" data-phase="grasp"><i></i><span>抓取</span></li>
+        <li class="phase-node" data-phase="lift"><i></i><span>抬升</span></li>
+        <li class="phase-node" data-phase="transfer"><i></i><span>搬运</span></li>
+        <li class="phase-node" data-phase="release"><i></i><span>放置</span></li>
+        <li class="phase-node" data-phase="retreat"><i></i><span>撤离</span></li>
+      </ol>
+      <div class="overall">
+        <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+        <span id="progressLabel">准备</span>
+      </div>
+      <p class="keys">空格暂停 · → 单步 · R 重来</p>
+    </footer>
+  </div>
+  <script src="sim.js"></script>
+</body>
+</html>

@@ -1,0 +1,799 @@
+{
+  "pipeline": "vision-guided robotic sorting",
+  "coordinate_system": "tabletop millimeters",
+  "calibration_reprojection_rmse_mm": 8.673279421411239e-14,
+  "detections": [
+    {
+      "label": "blue",
+      "center_px": [
+        610,
+        205
+      ],
+      "area_px": 3826.0,
+      "bbox": [
+        575,
+        170,
+        71,
+        71
+      ],
+      "score": 0.8756555593009193
+    },
+    {
+      "label": "blue",
+      "center_px": [
+        270,
+        410
+      ],
+      "area_px": 2284.0,
+      "bbox": [
+        243,
+        383,
+        55,
+        55
+      ],
+      "score": 0.8751762073088267
+    },
+    {
+      "label": "green",
+      "center_px": [
+        390,
+        155
+      ],
+      "area_px": 2410.0,
+      "bbox": [
+        362,
+        127,
+        57,
+        57
+      ],
+      "score": 0.8732263932015027
+    },
+    {
+      "label": "green",
+      "center_px": [
+        820,
+        490
+      ],
+      "area_px": 1930.0,
+      "bbox": [
+        795,
+        465,
+        51,
+        51
+      ],
+      "score": 0.8731076483067393
+    },
+    {
+      "label": "red",
+      "center_px": [
+        205,
+        185
+      ],
+      "area_px": 2744.0,
+      "bbox": [
+        176,
+        156,
+        59,
+        59
+      ],
+      "score": 0.8778513442600169
+    },
+    {
+      "label": "red",
+      "center_px": [
+        510,
+        429
+      ],
+      "area_px": 2566.0,
+      "bbox": [
+        482,
+        402,
+        57,
+        57
+      ],
+      "score": 0.881741506656623
+    },
+    {
+      "label": "yellow",
+      "center_px": [
+        790,
+        175
+      ],
+      "area_px": 2548.0,
+      "bbox": [
+        761,
+        146,
+        59,
+        59
+      ],
+      "score": 0.8721518429084147
+    },
+    {
+      "label": "yellow",
+      "center_px": [
+        710,
+        420
+      ],
+      "area_px": 3104.0,
+      "bbox": [
+        678,
+        388,
+        65,
+        65
+      ],
+      "score": 0.8729510348453742
+    }
+  ],
+  "tasks": [
+    {
+      "object_id": 1,
+      "label": "blue",
+      "pick_mm": [
+        396.3,
+        104.31
+      ],
+      "place_mm": [
+        380.0,
+        325.0
+      ],
+      "score": 0.876,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            396.3,
+            149.31
+          ],
+          "joint_angles_deg": [
+            -31.11,
+            112.51
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            396.3,
+            104.31
+          ],
+          "joint_angles_deg": [
+            -38.03,
+            114.99
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            396.3,
+            149.31
+          ],
+          "joint_angles_deg": [
+            -31.11,
+            112.51
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            380.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            1.51,
+            91.65
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            380.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            -4.95,
+            97.9
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            380.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            1.51,
+            91.65
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 2,
+      "label": "blue",
+      "pick_mm": [
+        144.44,
+        257.06
+      ],
+      "place_mm": [
+        380.0,
+        325.0
+      ],
+      "score": 0.875,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            144.44,
+            302.06
+          ],
+          "joint_angles_deg": [
+            6.59,
+            128.05
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            144.44,
+            257.06
+          ],
+          "joint_angles_deg": [
+            0.5,
+            134.72
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            144.44,
+            302.06
+          ],
+          "joint_angles_deg": [
+            6.59,
+            128.05
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            380.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            1.51,
+            91.65
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            380.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            -4.95,
+            97.9
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            380.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            1.51,
+            91.65
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 3,
+      "label": "green",
+      "pick_mm": [
+        233.33,
+        67.06
+      ],
+      "place_mm": [
+        235.0,
+        325.0
+      ],
+      "score": 0.873,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            233.33,
+            112.06
+          ],
+          "joint_angles_deg": [
+            -36.29,
+            140.62
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            233.33,
+            67.06
+          ],
+          "joint_angles_deg": [
+            -46.58,
+            143.22
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            233.33,
+            112.06
+          ],
+          "joint_angles_deg": [
+            -36.29,
+            140.62
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            235.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            6.97,
+            109.78
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            235.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            0.72,
+            116.55
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            235.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            6.97,
+            109.78
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 4,
+      "label": "green",
+      "pick_mm": [
+        551.85,
+        316.67
+      ],
+      "place_mm": [
+        235.0,
+        325.0
+      ],
+      "score": 0.873,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            551.85,
+            361.67
+          ],
+          "joint_angles_deg": [
+            5.17,
+            59.6
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            551.85,
+            316.67
+          ],
+          "joint_angles_deg": [
+            -1.39,
+            66.42
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            551.85,
+            361.67
+          ],
+          "joint_angles_deg": [
+            5.17,
+            59.6
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            235.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            6.97,
+            109.78
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            235.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            0.72,
+            116.55
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            235.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            6.97,
+            109.78
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 5,
+      "label": "red",
+      "pick_mm": [
+        96.3,
+        89.41
+      ],
+      "place_mm": [
+        90.0,
+        325.0
+      ],
+      "score": 0.878,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            96.3,
+            134.41
+          ],
+          "joint_angles_deg": [
+            -9.74,
+            155.59
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            96.3,
+            89.41
+          ],
+          "joint_angles_deg": [
+            -20.16,
+            161.01
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            96.3,
+            134.41
+          ],
+          "joint_angles_deg": [
+            -9.74,
+            155.59
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            90.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            21.48,
+            120.14
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            90.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            16.81,
+            127.64
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            90.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            21.48,
+            120.14
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 6,
+      "label": "red",
+      "pick_mm": [
+        322.22,
+        271.22
+      ],
+      "place_mm": [
+        90.0,
+        325.0
+      ],
+      "score": 0.882,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            322.22,
+            316.22
+          ],
+          "joint_angles_deg": [
+            -5.11,
+            107.33
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            322.22,
+            271.22
+          ],
+          "joint_angles_deg": [
+            -11.84,
+            112.93
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            322.22,
+            316.22
+          ],
+          "joint_angles_deg": [
+            -5.11,
+            107.33
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            90.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            21.48,
+            120.14
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            90.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            16.81,
+            127.64
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            90.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            21.48,
+            120.14
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 7,
+      "label": "yellow",
+      "pick_mm": [
+        529.63,
+        81.96
+      ],
+      "place_mm": [
+        525.0,
+        325.0
+      ],
+      "score": 0.872,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            529.63,
+            126.96
+          ],
+          "joint_angles_deg": [
+            -27.88,
+            88.6
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            529.63,
+            81.96
+          ],
+          "joint_angles_deg": [
+            -33.4,
+            90.47
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            529.63,
+            126.96
+          ],
+          "joint_angles_deg": [
+            -27.88,
+            88.6
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            525.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            4.72,
+            64.73
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            525.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            -1.79,
+            71.44
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            525.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            4.72,
+            64.73
+          ]
+        }
+      ]
+    },
+    {
+      "object_id": 8,
+      "label": "yellow",
+      "pick_mm": [
+        470.37,
+        264.51
+      ],
+      "place_mm": [
+        525.0,
+        325.0
+      ],
+      "score": 0.873,
+      "status": "planned",
+      "actions": [
+        {
+          "phase": "approach",
+          "target_mm": [
+            470.37,
+            309.51
+          ],
+          "joint_angles_deg": [
+            -6.18,
+            84.53
+          ]
+        },
+        {
+          "phase": "grasp",
+          "target_mm": [
+            470.37,
+            264.51
+          ],
+          "joint_angles_deg": [
+            -12.49,
+            89.68
+          ]
+        },
+        {
+          "phase": "lift",
+          "target_mm": [
+            470.37,
+            309.51
+          ],
+          "joint_angles_deg": [
+            -6.18,
+            84.53
+          ]
+        },
+        {
+          "phase": "transfer",
+          "target_mm": [
+            525.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            4.72,
+            64.73
+          ]
+        },
+        {
+          "phase": "release",
+          "target_mm": [
+            525.0,
+            325.0
+          ],
+          "joint_angles_deg": [
+            -1.79,
+            71.44
+          ]
+        },
+        {
+          "phase": "retreat",
+          "target_mm": [
+            525.0,
+            370.0
+          ],
+          "joint_angles_deg": [
+            4.72,
+            64.73
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_objects": 8,
+    "by_class": {
+      "blue": 2,
+      "green": 2,
+      "red": 2,
+      "yellow": 2
+    }
+  },
+  "notes": [
+    "HSV baseline, not general semantic detection.",
+    "Score is heuristic, not calibrated probability.",
+    "Kinematic plan only; no collision or hardware control."
+  ]
+}

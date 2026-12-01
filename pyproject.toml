@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68","wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "vision-guided-robotic-sorting"
+version = "1.0.0"
+description = "Educational vision-guided robotic sorting pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24","opencv-python>=4.8","matplotlib>=3.7"]
+[tool.setuptools]
+package-dir = {"" = "src"}
+[tool.setuptools.packages.find]
+where = ["src"]
